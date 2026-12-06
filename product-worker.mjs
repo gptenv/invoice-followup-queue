@@ -112,7 +112,9 @@ export function createProductWorker({ operationId, name, path, description, pric
   <details open><summary>Example result</summary><pre>${escapeHTML(JSON.stringify(exampleResult, null, 2))}</pre></details>
   <p><a href="/example">View example JSON</a> · <a href="/openapi.json">API specification</a> · <a href="/mcp">Connect the MCP server</a></p>
   <h2>Run a paid queue report</h2>
-  <p>Card checkout is available through <code>POST /v1/stripe-checkout</code> for CAD $${(stripePrice.amountCents / 100).toFixed(2)}. Send the same JSON request shown in the free example. After checkout, post that input and the returned session ID to <code>POST /v1/stripe-result</code> to retrieve the verified report.</p>
+  ${c.env?.STRIPE_SECRET_KEY
+    ? `<p>Card checkout is configured through <code>POST /v1/stripe-checkout</code> for CAD $${(stripePrice.amountCents / 100).toFixed(2)}. Send the same JSON request shown in the free example. After checkout, post that input and the returned session ID to <code>POST /v1/stripe-result</code> to retrieve the verified report.</p>`
+    : '<p>Card checkout is not currently configured. The free preview and x402 payment option remain available.</p>'}
   ${verificationReceipt ? `<p>Lumière PayCheck verified paid delivery on Base. <a href="${escapeHTML(verificationReceipt)}">View the signed test receipt</a>.</p>` : ''}
   <p><a href="/payments">Other payment methods</a> · <a href="${buyerGuide}">Use the command-line buyer</a></p>
   <p>Use an x402 V2 client funded with USDC on Base. This AgentCash example uses curl and jq to download the sample request. Running the second command can charge ${escapeHTML(price)} USDC. To compare your own data, edit request.json before running it.</p>
@@ -147,7 +149,7 @@ Support: jeremy@jeremycarter.ca
   });
   app.get('/example', c => c.json({ request: example, result: exampleResult }));
   app.get('/health', c => c.json({ status: 'ok' }));
-  app.get('/payments', c => c.html(buildPaymentPage({ name, price }), 200, { 'Cache-Control': 'no-store' }));
+  app.get('/payments', c => c.html(buildPaymentPage({ name, price, stripeConfigured: Boolean(c.env?.STRIPE_SECRET_KEY) }), 200, { 'Cache-Control': 'no-store' }));
   app.post('/v1/stripe-checkout', async c => {
     if (!c.env?.STRIPE_SECRET_KEY) return c.json({ error: 'Stripe is not configured.' }, 503, { 'Cache-Control': 'no-store' });
     try {

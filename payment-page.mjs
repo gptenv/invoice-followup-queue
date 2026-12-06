@@ -4,7 +4,7 @@ function escapeHTML(value) {
   })[character]);
 }
 
-export function buildPaymentPage({ name, price }) {
+export function buildPaymentPage({ name, price, stripeConfigured = false }) {
   return `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -21,7 +21,10 @@ export function buildPaymentPage({ name, price }) {
     <li>Bitcoin: <code>bc1q7x4n86m5u8lkekzlqjwqnx2fdjdzm0elgwuud5</code>. Confirm the amount first.</li>
     <li>Interac e-Transfer or PayPal: <a href="mailto:jeremy@jeremycarter.ca">jeremy@jeremycarter.ca</a>.</li>
   </ul>
-  <p>Stripe API checkout is available at <code>POST /v1/stripe-checkout</code> for CAD $0.50 per report and is enabled when the operator configures the SaladFinder Stripe secret. After payment, verify and retrieve the matching report at <code>POST /v1/stripe-result</code>. A free worked example is available at <a href="/example">/example</a>.</p>
+  ${stripeConfigured
+    ? '<p>Stripe checkout is available at <code>POST /v1/stripe-checkout</code> for CAD $0.50 per report. After payment, verify and retrieve the matching report at <code>POST /v1/stripe-result</code>.</p>'
+    : '<p>Stripe checkout is not currently configured. x402 USDC on Base and the manual payment options above are available.</p>'}
+  <p>A free worked example is available at <a href="/example">/example</a>.</p>
 </main>
 </html>`;
 }
