@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "invoice-followup-queue": {
+      "type": "streamable-http",
+      "url": "https://invoice-followup-queue.defcronyke.workers.dev/mcp"
+    }
+  }
+}

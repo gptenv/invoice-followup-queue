@@ -1,0 +1,17 @@
+{
+  "interface": {
+    "capabilities": ["MCP"],
+    "category": "Productivity",
+    "defaultPrompt": "Review my open invoices and show which ones need a follow-up today, while respecting promised payment dates.",
+    "developerName": "Jeremy Carter",
+    "displayName": "Invoice Follow-up Queue",
+    "longDescription": "Create a daily review-only follow-up queue from open invoice rows. The free preview handles up to 10 invoices. It waits until after a client's promised payment date, drafts concise messages for review, and pauses after a chase limit. It never sends email or retains submitted rows.",
+    "shortDescription": "Review invoice follow-ups"
+  },
+  "name": "invoice-followup-queue",
+  "version": "0.1.0",
+  "description": "Build a review-only invoice follow-up queue while respecting promised payment dates.",
+  "author": { "name": "Jeremy Carter", "email": "defcronyke@eternalvoid.net" },
+  "keywords": [],
+  "mcpServers": "./.mcp.json"
+}

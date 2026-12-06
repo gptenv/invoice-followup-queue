@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "invoice-followup-queue": {
+      "type": "streamable-http",
+      "url": "https://invoice-followup-queue.defcronyke.workers.dev/mcp",
+      "headers": {}
+    }
+  }
+}
